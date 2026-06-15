@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayaç</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    color:#00ff00;
+    font-family:monospace;
+}
+
+#sayi{
+    font-size:80px;
+    font-weight:bold;
+}
+
+#kalan{
+    font-size:22px;
+    margin-top:10px;
+}
+
+#yazi{
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div id="sayi">0</div>
+<div id="kalan"></div>
+<div id="yazi">Bu kadar fibbis ele geçirilmiştir</div>
+
+<script>
+
+const ARTIS = 7;
+const SURE = 5 * 60 * 1000; // 5 dakika
+
+let baslangic = localStorage.getItem("baslangic");
+
+if(!baslangic){
+    baslangic = Date.now();
+    localStorage.setItem("baslangic", baslangic);
+}
+
+function guncelle(){
+
+    const simdi = Date.now();
+
+    const gecenSure = simdi - Number(baslangic);
+
+    const donguSayisi = Math.floor(gecenSure / SURE);
+
+    const sayi = donguSayisi * ARTIS;
+
+    document.getElementById("sayi").textContent = sayi;
+
+    const kalanMs = SURE - (gecenSure % SURE);
+
+    const kalanSn = Math.floor(kalanMs / 1000);
+
+    document.getElementById("kalan").textContent =
+        "Sonraki +7 için: " + kalanSn + " saniye";
+}
+
+guncelle();
+
+setInterval(guncelle, 1000);
+
+</script>
+
+</body>
+</html>
